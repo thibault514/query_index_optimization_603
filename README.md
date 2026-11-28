@@ -3,6 +3,7 @@ Index & Query Optimization for BU 603
 
 ### You'll find
 QueryA --> QueryA.md
+
 QueryB --> QueryB.md
 
 
