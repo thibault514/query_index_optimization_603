@@ -1,2 +1,12 @@
-# query_index_optimization_603
-Query and Index Optimization for BU 603
+## Week 7 --> using indexes to drive query performace
+Index & Query Optimization for BU 603
+
+### You'll find
+QueryA --> QueryA.md
+QueryB --> QueryB.md
+
+
+### Teammates
+Contributors during the one hour session were Selena and Joe. (last names?)
+
+
