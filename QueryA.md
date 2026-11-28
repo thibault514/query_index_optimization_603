@@ -1,3 +1,4 @@
+
 ** QUERY A:
 
 Final query: no change
@@ -38,11 +39,11 @@ Before any changes:
 After adding the 2 indices
 - Bitmap Heap Scan on plays p
   - Still not an index-only scan
-  - Bitmap Index Scan on idx_plays_user_id > getting somewhere!
+- Bitmap Index Scan on idx_plays_user_id > getting somewhere!
 
 After adding the composite index
-- Index Only Scan using idx_plays_user_and_date_includ_track on plays p 
-  - Seq Scan on songs s
+- Index Only Scan using idx_plays_user_and_date_includ_track on plays p > CORRECT Result
+- Seq Scan on songs s
   - On only 27 rows with 1 loop → this sequential scan is efficient!
 
 *** Summary:
