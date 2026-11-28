@@ -36,6 +36,11 @@ How I knew where to improve performance
     * still on 50,000 rows  
     * but since we’re RANKING accounts, not looking them up directly, there’s no way to avoid this unfortunately
 
+## Reasoning and Summary
+* The function Date() on played_at completely side-steps the initial indexes that were created on Played At.
+  * Simply removing that improves performance
+* By "improving" an existence index on Played_at with the "included attributes" of user_id and the duration-in-seconds, we improved performance 6x relative to the first pass!
+
 
 --------- APPENDIX QUERY B ---------------------------------------------
 
