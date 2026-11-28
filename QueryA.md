@@ -37,10 +37,15 @@ How I made the performance faster:
   * Seq Scan on songs s  
     * On only 27 rows with 1 loop → this sequential scan is efficient\!
 
+Reasoning:
+* The sequential scan on plays suggested we needed an index.
+* The nature of query: User_id first, then played_at --> suggested a composite query in that query
+* Including the track makes the join on song faster, as that attribute is "coming along with the query"
+
 Summary:
 
 * The two first indexes did improve performance, but the presence of a Heap Scan instead of an index-only scan suggested there was still room for improvement.  
-* Adding a composite index on user\_id and played\_at, with an INCLUDE term, increased performance 9x relative to the initial benchmark and generated an index only scan and a very efficient sequential scan on 27 rows.
+* Adding a composite index on user\_id and played\_at, with an INCLUDE term, increased performance 9x relative to the initial benchmark and generated an index only scan for one part of the query, and a very efficient sequential scan on 27 rows for the second part of the query.
 
 
 ------------------------------------------- APPENDIX ---------------
