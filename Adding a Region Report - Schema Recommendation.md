@@ -1,3 +1,6 @@
+### The Product team wants a new card: “Top songs in your region,” with region and sub-region display names.
+### Region is not in the schema yet. Discuss the options
+
 There should NOT be a region code to every play (we should not denormalize). This would reduce application performance: we would have to have an additional WRITE function for every play, a write that does not benefit the application or the customer him/herself during that interaction. Furthermore, it is not a flexible approach.
 
 Rather, the Region is a property of the Account, and should be stored there. More specifically:
